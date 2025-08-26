@@ -1,8 +1,8 @@
-# TechStore - Simulador de Ecommerce
+# Tecno Tienda Yanu - Simulador de Ecommerce
 
 ## 📋 Descripción
 
-TechStore es un simulador interactivo de Ecommerce desarrollado completamente en JavaScript. El proyecto simula una tienda online de tecnología con funcionalidades completas de compra, incluyendo catálogo de productos, carrito de compras, proceso de checkout y gestión de inventario en tiempo real.
+Tecno Tienda Yanu es un simulador interactivo de Ecommerce desarrollado completamente en JavaScript. El proyecto simula una tienda online de tecnología con funcionalidades completas de compra, incluyendo catálogo de productos, carrito de compras, proceso de checkout y gestión de inventario en tiempo real.
 
 ## ✨ Características Principales
 
