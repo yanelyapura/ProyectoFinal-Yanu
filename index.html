@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Tecno Yanu - Simulador de Ecommerce</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><i class="fas fa-laptop"></i>Tienda Tecno Yanu</h1>
+                </div>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="#productos" class="nav-link">Productos</a></li>
+                        <li><a href="#ofertas" class="nav-link">Ofertas</a></li>
+                        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                    </ul>
+                </nav>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Bienvenido a Tienda Tecno Yanu</h2>
+                <p>Descubre la mejor tecnología al mejor precio</p>
+                <button class="btn-primary" onclick="scrollToProducts()">Ver Productos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="filters" id="productos">
+        <div class="container">
+            <div class="filter-controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Buscar productos...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="todos">Todos</button>
+                    <button class="filter-btn" data-category="laptops">Laptops</button>
+                    <button class="filter-btn" data-category="smartphones">Smartphones</button>
+                    <button class="filter-btn" data-category="accesorios">Accesorios</button>
+                </div>
+                <div class="sort-controls">
+                    <select id="sortSelect" aria-label="Ordenar productos">
+                        <option value="default">Ordenar por</option>
+                        <option value="price-asc">Precio: Menor a Mayor</option>
+                        <option value="price-desc">Precio: Mayor a Menor</option>
+                        <option value="name-asc">Nombre: A-Z</option>
+                        <option value="name-desc">Nombre: Z-A</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section class="products">
+        <div class="container">
+            <div class="products-grid" id="productsGrid">
+                <!-- Los productos se cargarán dinámicamente desde JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Ofertas -->
+    <section class="products" id="ofertas">
+        <div class="container">
+            <div class="hero-content" style="text-align:center; padding: 1rem 0;">
+                <h2>Ofertas</h2>
+                <p>Próximamente encontrarás promociones destacadas aquí.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrito Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-cart"></i> Carrito de Compras</h3>
+                <button class="close-btn" id="closeCart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Los items del carrito se cargarán dinámicamente -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total: $<span id="cartTotal">0</span></span>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn-secondary" id="clearCart">Vaciar Carrito</button>
+                    <button class="btn-primary" id="checkoutBtn">Proceder al Pago</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <h3><i class="fas fa-credit-card"></i> Finalizar Compra</h3>
+                <button class="close-btn" id="closeCheckout">&times;</button>
+            </div>
+            <div class="checkout-body">
+                <div class="checkout-steps">
+                    <div class="step active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-title">Datos Personales</span>
+                    </div>
+                    <div class="step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-title">Método de Pago</span>
+                    </div>
+                    <div class="step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-title">Confirmación</span>
+                    </div>
+                </div>
+                
+                <!-- Paso 1: Datos Personales -->
+                <div class="checkout-step-content" id="step1">
+                    <form id="personalDataForm">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo:</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono:</label>
+                            <input type="tel" id="telefono" name="telefono" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="direccion">Dirección de envío:</label>
+                            <textarea id="direccion" name="direccion" required></textarea>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Paso 2: Método de Pago -->
+                <div class="checkout-step-content hidden" id="step2">
+                    <div class="payment-methods">
+                        <div class="payment-method">
+                            <input type="radio" id="tarjeta" name="payment" value="tarjeta" checked>
+                            <label for="tarjeta">
+                                <i class="fas fa-credit-card"></i>
+                                Tarjeta de Crédito/Débito
+                            </label>
+                        </div>
+                        <div class="payment-method">
+                            <input type="radio" id="paypal" name="payment" value="paypal">
+                            <label for="paypal">
+                                <i class="fab fa-paypal"></i>
+                                PayPal
+                            </label>
+                        </div>
+                        <div class="payment-method">
+                            <input type="radio" id="transferencia" name="payment" value="transferencia">
+                            <label for="transferencia">
+                                <i class="fas fa-university"></i>
+                                Transferencia Bancaria
+                            </label>
+                        </div>
+                    </div>
+                    <div class="card-details" id="cardDetails">
+                        <div class="form-group">
+                            <label for="cardNumber">Número de tarjeta:</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiry">Fecha de vencimiento:</label>
+                                <input type="text" id="expiry" placeholder="MM/AA">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV:</label>
+                                <input type="text" id="cvv" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paso 3: Confirmación -->
+                <div class="checkout-step-content hidden" id="step3">
+                    <div class="order-summary">
+                        <h4>Resumen del Pedido</h4>
+                        <div class="summary-items" id="summaryItems">
+                            <!-- Resumen de items -->
+                        </div>
+                        <div class="summary-total">
+                            <div class="subtotal">
+                                <span>Subtotal:</span>
+                                <span id="summarySubtotal">$0</span>
+                            </div>
+                            <div class="shipping">
+                                <span>Envío:</span>
+                                <span id="summaryShipping">$0</span>
+                            </div>
+                            <div class="total">
+                                <span>Total:</span>
+                                <span id="summaryTotal">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="checkout-footer">
+                <button class="btn-secondary" id="prevStep" style="display: none;">Anterior</button>
+                <button class="btn-primary" id="nextStep">Siguiente</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contacto -->
+    <section class="products" id="contacto">
+        <div class="container">
+            <div class="hero-content" style="text-align:center; padding-bottom: 1rem;">
+                <h2>Contacto</h2>
+                <p>¿Tienes dudas? Envíanos un mensaje y te responderemos a la brevedad.</p>
+            </div>
+            <form id="contactForm" class="checkout-step-content" style="max-width: 700px; margin: 0 auto;">
+                <div class="form-group">
+                    <label for="nombreContacto">Nombre</label>
+                    <input type="text" id="nombreContacto" name="nombreContacto" required>
+                </div>
+                <div class="form-group">
+                    <label for="emailContacto">Email</label>
+                    <input type="email" id="emailContacto" name="emailContacto" required>
+                </div>
+                <div class="form-group">
+                    <label for="mensajeContacto">Mensaje</label>
+                    <textarea id="mensajeContacto" name="mensajeContacto" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%;">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>TechStore</h4>
+                    <p>Tu tienda de confianza para tecnología de vanguardia.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#ofertas">Ofertas</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Email: info@tecnoyanu.com</p>
+                    <p>Teléfono: +1 234 567 890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechStore. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
